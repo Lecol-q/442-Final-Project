@@ -1,5 +1,8 @@
 # Test and Coverage Baseline
 
+**Starting baseline:** 14 tests passed with 0 failures, errors, or skips; 30% instruction
+coverage and 20% branch coverage (`./mvnw -B clean verify`, 2026-12-02).
+
 Recorded: 2026-12-02
 
 ## Test results
