@@ -120,6 +120,9 @@ public class GameSession {
         scheduleMonstersOnCurrentFloor();
         refreshVisibility();
         message(floorSource.welcomeMessage());
+        if ("Ada".equalsIgnoreCase(player.name())) {
+            message("A brass engine gives a single approving click somewhere beneath the Halls.");
+        }
     }
 
     /**

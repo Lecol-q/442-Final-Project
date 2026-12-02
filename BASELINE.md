@@ -108,3 +108,25 @@ totals are:
 Instruction coverage is 32% in `engine` and 36% in `quest`. The focused `CombatResolver` PIT
 analysis remains 35/35 mutants killed, with no survivors or mutations without test coverage.
 This PIT scope does not evaluate the persistence, shop, or quest fixes.
+
+## Task 7 feature follow-up
+
+Added 12 focused tests for throwable potions, potion-throw replay, and the flavor-only Ada Easter
+egg. The full suite now has 44 tests.
+
+`./mvnw -B clean verify` passed with 44 tests, no failures, errors, or skips. JaCoCo analyzed 147
+classes; the updated totals are:
+
+| Metric | Covered | Missed | Total | Coverage |
+|---|---:|---:|---:|---:|
+| Instructions | 12,987 | 22,672 | 35,659 | 36% |
+| Branches | 884 | 2,375 | 3,259 | 27% |
+| Lines | 2,277 | 3,824 | 6,101 | 37% |
+| Methods | 531 | 643 | 1,174 | 45% |
+| Classes | 107 | 40 | 147 | 73% |
+
+`ThrowCommand` has 80% instruction coverage (296/370) and 73% branch coverage (36/49). The
+feature uses no new random calls; a same-seed command replay regression verifies identical potion
+effects and inventory consumption. See [FEATURES.md](FEATURES.md) and
+[issue #8](https://github.com/Lecol-q/442-Final-Project/issues/8) for the implementation decisions
+and acceptance context.

@@ -76,3 +76,26 @@ dungeons.
 8. Examining a shrine altar in look mode shows how many charges it has left, or says it is
    dormant. Existing seeds still generate identical floors, monsters and items, and run records
    that never drop an item on a shrine altar replay exactly as before.
+
+---
+
+## Task 7 implementation record
+
+Selected **Option A: Throwable Potions**, tracked in
+[issue #8](https://github.com/Lecol-q/442-Final-Project/issues/8). `ThrowCommand` reuses the
+existing nearest-visible-target selection, range, trajectory and `T:<slot>` replay token. Potions
+are removed one at a time and always shatter instead of becoming floor items. Poison, confusion,
+blindness and liquid fire use the existing effect manager, preserving immunity, wetness and
+stacking rules. Only a harmful potion that successfully affects its target is identified; monsters
+are alerted even when the potion is wasted or resisted. Liquid fire ignites tall grass at the
+shatter tile.
+
+The small Easter egg is a welcome-message acknowledgment when the player name is `Ada`
+(case-insensitive). It is flavor only: it consumes no turn, changes no run state, and uses no
+randomness. The tutorial sign and controls help now describe throwing potions and their shattering
+behavior.
+
+Regression coverage in `ThrowCommandTest` checks potion effects and durations, stack consumption,
+resistance, identification, blocked throws, grass ignition, turn cost, and replay determinism;
+`GameSessionEasterEggTest` verifies the Easter egg has no gameplay cost. On 2026-12-02,
+`./mvnw -B clean verify` passed all 44 tests with no failures, errors or skips.

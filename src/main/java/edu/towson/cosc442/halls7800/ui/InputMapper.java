@@ -28,7 +28,7 @@ final class InputMapper {
             "Pick up         G",
             "Use an item     U, then its letter  (wield, wear, drink, read, eat, zap a wand)",
             "Swap with Doc   walk into Doc",
-            "Throw           T, then its letter  (at the nearest monster in view)",
+            "Throw           T, then its letter  (nearest visible monster; potions shatter)",
             "Drop            R, then its letter",
             "Quest journal   J",
             "Music / sound   M / N to switch on or off (F2 / F3 on the title screen)",

@@ -37,8 +37,9 @@ public class TutorialFloorSource implements FloorSource {
                 + "something: wield, wear, drink, read or eat. Unknown potions and scrolls reveal themselves when used."},
         {new Position(23, 2), "ROOM 3, MONSTERS: Monsters are colored letters in dark circles. A small 'z' means it is "
                 + "asleep, and a bar above it shows its health. Walk into a monster to attack it."},
-        {new Position(23, 6), "Press T and then the letter of your darts to throw one at the nearest monster in view. "
-                + "Thrown darts land on the floor; pick them up again with G. Go ahead: the dummy can't hit back."},
+        {new Position(23, 6), "Press T and then the letter of your darts or a potion to throw it at the nearest "
+                + "monster in view. Darts land on the floor; potions always shatter, and an effective harmful "
+                + "potion reveals its kind. Go ahead: the dummy can't hit back."},
         {new Position(34, 2), "ROOM 4, TRAPS: The colored ^ on the floor is a trap. Walk around it! Most traps are hidden "
                 + "until you trigger them or find them by pressing F to search nearby."},
         {new Position(40, 6), "The > is a staircase down; stand on it and press > to finish Orientation. But first, the "
