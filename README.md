@@ -26,6 +26,7 @@ macOS / Linux:
 ./mvnw clean compile                # build
 ./mvnw test                         # run the unit tests
 ./mvnw test -Dtest=ClassName#method # run a single test
+./mvnw -B clean verify              # full CI validation, including coverage floors
 ./mvnw javafx:run                   # play
 ./mvnw javafx:run -Dseed=42         # play a specific dungeon (numbers or words, e.g. -Dseed=towson)
 ```
@@ -42,6 +43,10 @@ The build also declares these plugins:
 
 A GitHub Actions workflow in `.github/workflows/quality.yml` builds the project and runs the tests on
 every push and pull request.
+
+Quality work is organized through GitHub Issues and pull requests. See [QUALITY_WORKFLOW.md](QUALITY_WORKFLOW.md)
+for issue labels and templates, local verification commands, CI report locations, and the
+definition of done. Coverage baselines are recorded in [BASELINE.md](BASELINE.md).
 
 The first run takes a minute or two while dependencies download.
 

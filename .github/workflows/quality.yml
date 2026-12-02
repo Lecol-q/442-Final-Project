@@ -4,9 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out the repository
@@ -19,7 +23,48 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Build and run the tests
-        run: ./mvnw -B clean test
+      - name: Build, test, and enforce coverage baseline
+        run: ./mvnw -B clean verify
 
-      # Additional steps can be added here.
+      - name: Run SpotBugs
+        run: ./mvnw -B -DskipTests compile spotbugs:spotbugs
+
+      - name: Run focused PIT mutation analysis
+        run: ./mvnw -B org.pitest:pitest-maven:mutationCoverage -DtargetClasses=edu.towson.cosc442.halls7800.combat.CombatResolver -DtargetTests=edu.towson.cosc442.halls7800.combat.CombatResolverTest
+
+      - name: Publish quality summary
+        if: always()
+        shell: bash
+        run: |
+          echo "## Quality results" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **JUnit:** see the Surefire report artifact" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **JaCoCo:** see the coverage report artifact" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **SpotBugs:** see the static-analysis report artifact" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **PIT:** see the focused CombatResolver mutation report artifact" >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ -d target/surefire-reports ]]; then
+            tests=$(grep -h '<testsuite ' target/surefire-reports/TEST-*.xml 2>/dev/null | sed -E 's/.* tests="([0-9]+)".*/\1/' | awk '{s+=$1} END {print s+0}')
+            failures=$(grep -h '<testsuite ' target/surefire-reports/TEST-*.xml 2>/dev/null | sed -E 's/.* failures="([0-9]+)".*/\1/' | awk '{s+=$1} END {print s+0}')
+            errors=$(grep -h '<testsuite ' target/surefire-reports/TEST-*.xml 2>/dev/null | sed -E 's/.* errors="([0-9]+)".*/\1/' | awk '{s+=$1} END {print s+0}')
+            echo "- **Surefire totals:** $tests tests, $failures failures, $errors errors" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [[ -f target/spotbugsXml.xml ]]; then
+            bugs=$(grep -c '<BugInstance ' target/spotbugsXml.xml || true)
+            echo "- **SpotBugs findings:** $bugs" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            target/spotbugsXml.xml
+            target/spotbugs.html
+            target/pit-reports/

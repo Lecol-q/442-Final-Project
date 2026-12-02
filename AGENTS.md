@@ -198,7 +198,25 @@ AI agents are to follow the criteria
 
 - Read the relevant bug report in BUGS.md
 - Trace affected code
-- Inspect exisitng tests
+- Inspect existing tests
 - Explain the suspected defect
-- Purpose a correction
+- Propose a correction
 - Implement and test the correction
+
+# 11. Quality Engineering Workflow
+
+Follow [QUALITY_WORKFLOW.md](QUALITY_WORKFLOW.md) for issue organization and validation.
+
+For every engineering change:
+
+1. Record or update the relevant GitHub Issue before substantial work.
+2. Keep changes focused on that Issue and link the Issue in commit or pull-request text.
+3. Add or update tests for defect fixes and feature behavior.
+4. Run `./mvnw test` and the smallest relevant quality tools for the change.
+5. Run `./mvnw verify` before completing substantial work.
+6. Update [BASELINE.md](BASELINE.md) when baseline coverage or test totals change.
+7. Report executed commands, quality findings, and any remaining manual verification.
+
+CI runs unit tests, JaCoCo coverage checks with the 30% instruction / 20% branch floors, SpotBugs,
+and focused PIT mutation analysis on pushes and pull requests. Quality reports are retained as
+GitHub Actions artifacts. Do not remove or weaken checks merely to make a build succeed.
