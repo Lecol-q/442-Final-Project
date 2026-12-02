@@ -130,3 +130,61 @@ feature uses no new random calls; a same-seed command replay regression verifies
 effects and inventory consumption. See [FEATURES.md](FEATURES.md) and
 [issue #8](https://github.com/Lecol-q/442-Final-Project/issues/8) for the implementation decisions
 and acceptance context.
+
+## Task 8 final software-quality reassessment
+
+The final comparison uses the inherited baseline recorded above and a fresh run of
+`./mvnw -B clean verify` on 2026-12-02. The final build passed all 44 tests with no failures,
+errors, or skips; JaCoCo analyzed 147 classes and the configured coverage checks passed.
+
+| Metric | Inherited baseline | Final | Change |
+|---|---:|---:|---:|
+| Tests | 14 | 44 | +30 |
+| Instructions | 30% (10,800/35,427) | 36% (12,987/35,659) | +6 percentage points |
+| Branches | 20% (665/3,228) | 27% (884/3,259) | +7 percentage points |
+| Lines | 30% (1,846/6,056) | 37% (2,277/6,101) | +7 percentage points |
+| Methods | 36% (428/1,168) | 45% (531/1,174) | +9 percentage points |
+| Classes | 66% (96/146) | 73% (107/147) | +7 percentage points |
+
+The focused PIT comparison uses the same `CombatResolver` target and test class. The initial run
+generated 35 mutants: 14 killed, 12 survived, and 9 had no coverage (40% mutation coverage,
+54% test strength; 20/30 lines covered). The final run again generated 35 mutants: all 35 were
+killed, with no survivors or mutants without coverage (100% mutation coverage and test strength;
+28/30 lines covered). This demonstrates stronger tests for the current mutation set in this
+single class; it is not a project-wide mutation score or proof of defect-free behavior.
+
+### Improvements supported by evidence
+
+- The expanded combat tests improved the focused PIT result from 14 to 35 killed mutants and
+  added cases for damage boundaries, resistance, immunity, and on-hit effects.
+- Regression tests now protect the reported shop purchase and stacked quest-item defects, and
+  verify that turns consumed while stunned are included in run recordings.
+- The final feature adds tests for throwable potion effects and replay determinism, plus a test
+  that the Ada Easter egg does not consume a turn.
+- Package instruction coverage improved from the inherited baseline in `combat` (35% to 44%),
+  `engine` (30% to 38%), and `quest` (21% to 36%). These gains align with the focused work rather
+  than indicating uniform coverage across the application.
+
+### Remaining risks and recommended next work
+
+- Overall coverage remains modest: 36% of instructions and 27% of branches are covered. The
+  `app`, `ui`, and `ui.audio` packages remain at 0% instruction coverage; consider testable
+  boundaries and focused integration tests before increasing the global coverage gate.
+- Persistence remains a high-risk gap: `persist` is at 23% instruction and 14% branch coverage,
+  unchanged in instruction coverage from the inherited baseline. There is still no `SaveStore`
+  test, and the replay test does not compare the complete saved game state.
+- The save/continue defect's matching cause was fixed and regression-tested, but the original
+  seed-61 report could not be replayed end to end because its full action history is unavailable.
+  Keep [issue #4](https://github.com/Lecol-q/442-Final-Project/issues/4) open until a full-state
+  reproduction can verify it.
+- The guardian trapdoor report remains unreproduced and unfixed. Reproduce seed 4 and test that
+  an active guardian prevents descent while ordinary trapdoors still work; see
+  [issue #5](https://github.com/Lecol-q/442-Final-Project/issues/5).
+- The 100% focused PIT result covers only the 35 mutations generated for `CombatResolver`.
+  Mutation analysis has not been broadened to persistence, quest transactions, or the full
+  application.
+
+Coverage and mutation results describe tested execution and sensitivity to a selected set of
+mutations, not user-perceived quality by themselves. Continue to prioritize reproducible
+correctness risks, full save/replay state verification, and meaningful tests in currently
+untested areas over raising percentages alone.
