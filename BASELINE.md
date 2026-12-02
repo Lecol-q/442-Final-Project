@@ -88,3 +88,23 @@ coverage. Mutated-line coverage was 28/30 (93%), and test strength was 100%. Thi
 that the expanded tests detect PIT's current mutations, not proof that all combat behavior is
 correct; the report remains scoped to `CombatResolver`, and the 2 uncovered lines did not produce
 mutations in this run.
+
+## Task 6 defect-resolution follow-up
+
+Added regression cases for the reported full-pack purchase loss, stacked requirements pages, and
+snare-consumed turns omitted from run recordings. The full suite now has 32 tests.
+
+`./mvnw -B clean verify` passed with 32 tests, no failures, errors, or skips. The current JaCoCo
+totals are:
+
+| Metric | Covered | Missed | Total | Coverage |
+|---|---:|---:|---:|---:|
+| Instructions | 11,982 | 23,446 | 35,428 | 34% |
+| Branches | 753 | 2,475 | 3,228 | 23% |
+| Lines | 2,071 | 3,986 | 6,057 | 34% |
+| Methods | 486 | 682 | 1,168 | 42% |
+| Classes | 106 | 40 | 146 | 73% |
+
+Instruction coverage is 32% in `engine` and 36% in `quest`. The focused `CombatResolver` PIT
+analysis remains 35/35 mutants killed, with no survivors or mutations without test coverage.
+This PIT scope does not evaluate the persistence, shop, or quest fixes.

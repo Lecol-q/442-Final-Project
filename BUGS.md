@@ -1,7 +1,8 @@
 # Bug reports
 
 Reports collected from people who have played The Halls of 7800. They are copied here as they
-were submitted, lightly formatted. They have not been confirmed or investigated yet.
+were submitted, lightly formatted. Current investigation and verification status is recorded
+under each report; open questions remain linked to the corresponding GitHub Issues.
 
 ---
 
@@ -19,6 +20,10 @@ whole point of the shield was that the hit doesn't land.
 **Steps:** drink a potion of shielding (the tiger statue's blessing seems to do the same thing) and
 let something with a poison bite attack you. Happened more than once.
 
+**Status:** Confirmed and fixed. On-hit effects now require damage to remain after shield
+absorption. Full and partial shield cases are covered by `CombatResolverTest`; see
+[issue #1](https://github.com/Lecol-q/442-Final-Project/issues/1).
+
 ---
 
 ## 2. Lost my gold buying from Conover
@@ -35,6 +40,10 @@ I just paid for nothing.
 I think buying a healing potion with a full pack worked fine a bit earlier, so maybe it's only
 some items?
 
+**Status:** Confirmed and fixed. A rejected non-stackable purchase now leaves gold and shop stock
+unchanged; a stackable potion can still be purchased into a full pack. See
+[issue #2](https://github.com/Lecol-q/442-Final-Project/issues/2).
+
 ---
 
 ## 3. Archivist only counts one requirements page
@@ -47,6 +56,10 @@ Archivist says "You have 1 of 3 pages". The quest log also says 1/3. I checked e
 aren't any more pages.
 
 **Expected:** three pages should finish the quest.
+
+**Status:** Confirmed and fixed. Quest progress now counts the quantity of matching items in each
+inventory stack, so the quest log and Archivist use the correct total. See
+[issue #3](https://github.com/Lecol-q/442-Final-Project/issues/3).
 
 ---
 
@@ -64,6 +77,12 @@ Other saves have loaded fine for me, so it doesn't happen every time.
 **Expected:** Continue should put me back exactly where I left off. The README says the same
 seed and actions always produce the same game.
 
+**Status:** A matching cause was confirmed and fixed: commands that consume a turn while the player
+is stunned (such as after a snare) were omitted from the run recording. A regression test now
+checks the consumed turn is recorded. The exact seed-61 action history was not available for a
+full end-to-end replay, so keep [issue #4](https://github.com/Lecol-q/442-Final-Project/issues/4)
+open for that verification.
+
 ---
 
 ## 5. Fell past a guardian
@@ -74,3 +93,6 @@ On one of the guardian floors (I think it was the Spaghetti Hydra one, depth 3) 
 hidden trapdoor before I'd even found the guardian, and fell to the next floor. I didn't have to
 fight it at all. I thought the guardians are supposed to seal the way down until you beat them?
 The notice board in the Atrium says so too.
+
+**Status:** Not yet reproduced or fixed. See
+[issue #5](https://github.com/Lecol-q/442-Final-Project/issues/5).

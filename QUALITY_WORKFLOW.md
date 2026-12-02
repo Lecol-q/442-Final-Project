@@ -44,14 +44,16 @@ The tracking issue for this plan is [#7 — Prioritize core correctness and regr
    save/continue mismatch can lose player progress and contradicts deterministic replay, so it has
    the highest user impact. Persistence is only 23% instruction-covered in the baseline, and there
    is no `SaveStore` test. `ReplayRunnerTest` compares turn, position, and render output, but not
-   health, inventory, effects, monsters, or other run state. Reproduce the reported seed and add
-   isolated save/continue regression coverage that compares the relevant full state before
-   changing persistence or replay behavior.
+   health, inventory, effects, monsters, or other run state. Task 6 found and fixed a matching
+   replay cause: `GameSession.submit` omitted commands that consumed turns while the player was
+   stunned, including turns lost to a snare. A regression test verifies the consumed command is
+   recorded. Keep the issue open until the reported seed and relevant full state can be verified
+   end to end.
 2. [#2 — Lost my gold buying from Conover](https://github.com/Lecol-q/442-Final-Project/issues/2).
    This is a confirmed transaction-order defect in `Shop.buy`: gold is spent and stock removed
-   before `Inventory.add` can reject a full pack. Add tests proving a rejected purchase changes
-   neither gold nor stock, and that successful purchases (including items stackable into a full
-   pack) transfer exactly once.
+   before `Inventory.add` can reject a full pack. Task 6 moved the inventory-fit operation ahead
+   of payment and stock removal. Regression tests verify a rejected non-stackable purchase
+   preserves gold and stock, while a stackable purchase still succeeds into a full pack.
 3. [#1 — Shield doesn't stop poison](https://github.com/Lecol-q/442-Final-Project/issues/1). This
    violated the observable combat rule and could cause unexpected damage or death. Task 5 added
    regression coverage for fully and partially absorbed hits and changed `CombatResolver.resolve`
@@ -65,9 +67,9 @@ The tracking issue for this plan is [#7 — Prioritize core correctness and regr
    and add a trapdoor/floor-transition test that proves an active guardian blocks descent while
    ordinary trapdoor behavior on unguarded floors remains unchanged.
 5. [#3 — Archivist only counts one requirements page](https://github.com/Lecol-q/442-Final-Project/issues/3).
-   `QuestLog.countQuestItems` counts matching inventory stacks, not the quantity in each stack,
-   so stacked pages can undercount quest progress. Test a multi-page stack and separate stacks,
-   then verify the quest log and Archivist use the same total.
+   `QuestLog.countQuestItems` previously counted matching inventory stacks, not the quantity in
+   each stack. Task 6 changed it to sum stack quantities; a regression test verifies all three
+   pages count and a Diploma count remains distinct.
 
 These are already tracked as open GitHub Issues; fix and close each only after its reproduction,
 acceptance criteria, regression tests, and CI verification are complete. The [coverage baseline](BASELINE.md)
@@ -139,6 +141,12 @@ survivors and uncovered paths. A repeat PIT run killed all 35 generated mutation
 survivors or mutations without test coverage; mutated-line coverage was 28/30 and test strength
 was 100%. The report and updated JaCoCo totals are recorded in [BASELINE.md](BASELINE.md). This is
 evidence about the current mutation set, not a reason to impose a 100% score gate.
+
+Task 6 resolved the reported shield, shop transaction, and stacked-page defects, and fixed the
+snare-related missing-command recording that could make Continue diverge. Their regression tests,
+updated coverage totals, and the remaining seed-61 replay limitation are recorded in
+[BUGS.md](BUGS.md) and [BASELINE.md](BASELINE.md); corresponding GitHub Issues remain open pending
+review and, for the save/continue report, end-to-end seed verification.
 
 ## Continuous integration
 
